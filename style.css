@@ -1,0 +1,326 @@
+/* ===== RESET GLOBAL ===== */
+/* Define o seletor universal para remover espaçamentos padrão do navegador */
+* {
+    /* Remove margens padrão de todos os elementos */
+    margin: 0;
+    /* Remove preenchimento padrão de todos os elementos */
+    padding: 0;
+    /* Inclui bordas e padding no cálculo da largura/altura total do elemento */
+    box-sizing: border-box;
+}
+
+/* ===== VARIÁVEIS DE CORES ===== */
+:root {
+    --bg-primary: #0f0f0f;
+    --bg-secondary: #1a1a1a;
+    --text-primary: #ffffff;
+    --accent-color: #e50914;
+    --shadow-color: rgba(0, 0, 0, 0.6);
+}
+
+/* ===== ESTILO DO CORPO DA PÁGINA ===== */
+body {
+    /* Define um gradiente de fundo inclinado a 135 graus, do preto escuro (#0f0f0f) para um preto ligeiramente mais claro (#1a1a1a) */
+    background: linear-gradient(135deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+    /* Define a cor do texto como branco */
+    color: var(--text-primary);
+    /* Define a família de fontes como Segoe UI, com alternativas para compatibilidade */
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    /* Define uma altura mínima de 100% da viewport (tela inteira) */
+    min-height: 100vh;
+    /* Adiciona espaçamento interno de 40px no topo/fundo e 20px nos lados */
+    padding: 40px 20px;
+}
+
+/* ===== CONTAINER PRINCIPAL ===== */
+main {
+    /* Define a largura máxima do conteúdo como 1200px para melhor visualização */
+    max-width: 1200px;
+    /* Centra o elemento calculando margens automáticas na horizontal */
+    margin: 0 auto;
+}
+
+/* ===== TÍTULO PRINCIPAL (h1) ===== */
+h1 {
+    /* Alinha o texto ao centro */
+    text-align: center;
+    /* Define o tamanho da fonte em 2.5 vezes o tamanho padrão */
+    font-size: 2.5rem;
+    /* Adiciona espaçamento abaixo do título */
+    margin-bottom: 60px;
+    /* Define o peso da fonte como 700 (negrito forte) */
+    font-weight: 700;
+    /* Define o espaçamento entre letras */
+    letter-spacing: 0.5px;
+    /* Adiciona uma sombra preta sob o texto para profundidade */
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+}
+
+/* ===== LISTA DE PERFIS ===== */
+ul {
+    /* Remove os marcadores padrão da lista (bolinhas) */
+    list-style: none;
+    /* Define o layout como grade/grid para organizar os itens */
+    display: grid;
+    /* Cria colunas que preenchem o espaço disponível, com no mínimo 200px e no máximo 1 fração do espaço */
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    /* Define o espaçamento entre os itens da grid como 30px */
+    gap: 30px;
+    /* Centraliza os itens horizontalmente dentro de suas células */
+    justify-items: center;
+}
+
+/* ===== ITEM DA LISTA (PERFIL) ===== */
+li {
+    /* Muda o cursor do mouse para apontador ao passar sobre o perfil */
+    cursor: pointer;
+    /* Define uma suavidade de 0.3s para todas as transições (efeitos suaves ao hover) */
+    transition: all 0.3s ease;
+    /* Ativa a perspectiva 3D para efeitos de transformação */
+    perspective: 1000px;
+    /* Define o posicionamento relativo para que o pseudo-elemento ::before funcione corretamente */
+    position: relative;
+}
+
+/* ===== EFEITO AO PASSAR O MOUSE SOBRE O PERFIL ===== */
+li:hover {
+    /* Aumenta o tamanho do perfil em 5% (escala de 1.05) quando o mouse passa */
+    transform: scale(1.05);
+}
+
+/* ===== EFEITO AO PASSAR O MOUSE SOBRE O TEXTO DO PERFIL ===== */
+li:hover h2 {
+    /* Muda a cor do nome para o vermelho Netflix (#e50914) */
+    color: var(--accent-color);
+    /* Adiciona um brilho avermelhado ao redor do texto */
+    text-shadow: 0 0 20px rgba(229, 9, 20, 0.6);
+}
+
+/* ===== IMAGEM DO PERFIL ===== */
+img {
+    /* Define a largura da imagem como 180 pixels */
+    width: 180px;
+    /* Define a altura da imagem como 180 pixels */
+    height: 180px;
+    /* Arredonda os cantos da imagem em 10 pixels */
+    border-radius: 10px;
+    /* Garante que a imagem preencha o espaço sem distorção */
+    object-fit: cover;
+    /* Define uma borda transparente inicial de 3 pixels */
+    border: 3px solid transparent;
+    /* Define uma transição suave de 0.4s para todas as propriedades */
+    transition: all 0.4s ease;
+    /* Adiciona uma sombra cinematic sob a imagem */
+    box-shadow: 0 8px 25px var(--shadow-color);
+    /* Define a imagem como um bloco para que respeite as margens */
+    display: block;
+    /* Adiciona espaçamento abaixo da imagem */
+    margin-bottom: 15px;
+}
+
+/* ===== EFEITO AO PASSAR O MOUSE SOBRE A IMAGEM ===== */
+li:hover img {
+    /* Muda a borda para o vermelho Netflix */
+    border-color: var(--accent-color);
+    /* Adiciona duas sombras: uma maior avermelhada e outra de brilho suave */
+    box-shadow: 0 12px 35px rgba(229, 9, 20, 0.5), 0 0 20px rgba(229, 9, 20, 0.3);
+    /* Move a imagem para cima em 5 pixels para criar efeito de "levantamento" */
+    transform: translateY(-5px);
+}
+
+/* ===== NOME DO PERFIL (h2) ===== */
+h2 {
+    /* Alinha o texto ao centro */
+    text-align: center;
+    /* Define o tamanho da fonte em 1.3 vezes o padrão */
+    font-size: 1.3rem;
+    /* Define o peso da fonte como 600 (semi-negrito) */
+    font-weight: 600;
+    /* Define uma transição suave para todas as propriedades */
+    transition: all 0.3s ease;
+    /* Adiciona espaçamento acima do nome */
+    margin-top: 10px;
+}
+
+/* ===== EFEITO DE BRILHO COM PSEUDO-ELEMENTO ===== */
+/* Cria um elemento fictício antes do li para adicionar um efeito brilhante */
+li::before {
+    /* Define um conteúdo vazio para o pseudo-elemento */
+    content: '';
+    /* Define o posicionamento relativo à sua posição atual */
+    position: absolute;
+    /* Posiciona o pseudo-elemento no topo */
+    top: 0;
+    /* Posiciona o pseudo-elemento no centro horizontal (50% da esquerda) */
+    left: 50%;
+    /* Move 50% para a esquerda para centralizar na verdade */
+    transform: translateX(-50%);
+    /* Define a largura como 180px (mesmo tamanho da imagem) */
+    width: 180px;
+    /* Define a altura como 180px (mesmo tamanho da imagem) */
+    height: 180px;
+    /* Cria um gradiente radial com cor vermelha que desvanece para transparente */
+    background: radial-gradient(circle, rgba(229, 9, 20, 0.2) 0%, transparent 70%);
+    /* Arredonda os cantos para combinar com a imagem */
+    border-radius: 10px;
+    /* Define a opacidade inicial como 0 (invisível) */
+    opacity: 0;
+    /* Define uma transição suave para a opacidade */
+    transition: opacity 0.3s ease;
+    /* Coloca o pseudo-elemento atrás da imagem */
+    z-index: -1;
+}
+
+/* ===== EFEITO DE BRILHO AO FAZER HOVER ===== */
+/* Mostra o pseudo-elemento quando o mouse passa sobre o li */
+li:hover::before {
+    /* Muda a opacidade para 1 (totalmente visível) para criar o efeito de brilho */
+    opacity: 1;
+}
+
+/* ===== RESPONSIVIDADE PARA TABLET ===== */
+/* Aplica estilos para telas com até 768px de largura */
+@media (max-width: 768px) {
+    /* Reduz o tamanho do título para tablets */
+    h1 {
+        /* Reduz o tamanho da fonte para 2rem */
+        font-size: 2rem;
+        /* Reduz o espaçamento abaixo do título */
+        margin-bottom: 40px;
+    }
+    
+    /* Ajusta a grid para tablets */
+    ul {
+        /* Muda o tamanho mínimo das colunas para 150px */
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        /* Reduz o espaçamento entre os itens */
+        gap: 20px;
+    }
+    
+    /* Reduz o tamanho das imagens para tablets */
+    img {
+        /* Reduz a largura da imagem */
+        width: 150px;
+        /* Reduz a altura da imagem */
+        height: 150px;
+    }
+    
+    /* Mantém o efeito de borda ao fazer hover na imagem */
+    li:hover img {
+        /* Mantém a borda vermelha ao fazer hover */
+        border-color: var(--accent-color);
+    }
+    
+    /* Reduz o tamanho do nome do perfil */
+    h2 {
+        /* Reduz o tamanho da fonte para tablets */
+        font-size: 1.1rem;
+    }
+}
+
+/* ===== RESPONSIVIDADE PARA MOBILE ===== */
+/* Aplica estilos para telas com até 480px de largura */
+@media (max-width: 480px) {
+    /* Aumenta o padding superior do body para mobile para evitar sobreposição com o botão */
+    body {
+        padding-top: 100px;
+    }
+    
+    /* Reduz significativamente o tamanho do título para celulares */
+    h1 {
+        /* Define um tamanho de fonte menor para celulares */
+        font-size: 1.5rem;
+        /* Reduz ainda mais o espaçamento abaixo do título */
+        margin-bottom: 30px;
+    }
+    
+    /* Ajusta a grid para ocupar melhor o espaço mobile */
+    ul {
+        /* Define colunas menores para melhor visualização em celulares */
+        grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+        /* Reduz o espaçamento entre os itens */
+        gap: 15px;
+    }
+    
+    /* Reduz bastante o tamanho das imagens para celulares */
+    img {
+        /* Define uma largura menor para celulares */
+        width: 120px;
+        /* Define uma altura menor para celulares */
+        height: 120px;
+    }
+    
+    /* Reduz o tamanho do nome do perfil em celulares */
+    h2 {
+        /* Define um tamanho de fonte bem menor para celulares */
+        font-size: 0.95rem;
+    }
+}
+
+/* ===== BOTÃO DE ALTERNÂNCIA DE TEMA ===== */
+.toggle-theme {
+    /* Posiciona o botão fixo no canto superior direito */
+    position: fixed;
+    /* Distância do topo da tela */
+    top: 20px;
+    /* Distância da direita da tela */
+    right: 20px;
+    /* Tamanho do botão */
+    width: 50px;
+    height: 50px;
+    /* Tamanho da fonte (emoji) */
+    font-size: 1.5rem;
+    /* Remove a borda padrão do botão */
+    border: none;
+    /* Fundo com cor de destaque */
+    background: var(--accent-color);
+    /* Arredonda os cantos completamente (círculo) */
+    border-radius: 50%;
+    /* Cursor de ponteiro ao passar o mouse */
+    cursor: pointer;
+    /* Transição suave para efeitos ao hover */
+    transition: all 0.3s ease;
+    /* Sombra suave sob o botão */
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    /* Coloca o botão sempre acima de outros elementos */
+    z-index: 1000;
+    /* Remove a aparência padrão do botão */
+    outline: none;
+}
+
+/* ===== EFEITO AO PASSAR MOUSE SOBRE O BOTÃO ===== */
+.toggle-theme:hover {
+    /* Aumenta o tamanho do botão */
+    transform: scale(1.1);
+    /* Aumenta a sombra para efeito de "levantamento" */
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+}
+
+/* ===== EFEITO AO CLICAR NO BOTÃO ===== */
+.toggle-theme:active {
+    /* Reduz o tamanho do botão quando pressionado */
+    transform: scale(0.95);
+}
+
+/* ===== TEMA LIGHT MODE ===== */
+/* Define as cores para o mode claro */
+html.light-theme {
+    --bg-primary: #f5f5f5;
+    --bg-secondary: #ffffff;
+    --text-primary: #1a1a1a;
+    --shadow-color: rgba(0, 0, 0, 0.15);
+}
+
+/* ===== ESTILO DO BOTÃO EM LIGHT MODE ===== */
+html.light-theme .toggle-theme {
+    /* Mantém a cor do botão também em light mode */
+    background: var(--accent-color);
+    /* Sombra mais suave em light mode */
+    box-shadow: 0 4px 15px rgba(229, 9, 20, 0.2);
+}
+
+/* ===== EFEITO HOVER DO BOTÃO EM LIGHT MODE ===== */
+html.light-theme .toggle-theme:hover {
+    /* Aumenta a sombra em light mode */
+    box-shadow: 0 6px 20px rgba(229, 9, 20, 0.3);
+}
